@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AdHabits Master Class</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{font-family:'Inter',Arial,sans-serif;color:#f4f4f2}
+section{counter-increment:page;background:#070707;padding:128px 128px 160px;display:flex;flex-direction:column;color:#f4f4f2}
+section.bg2{background:#0f100c}
+section.lm{background:#cdf45a;color:#0b1200}
+h1,h2,h3{font-family:'Inter',Arial,sans-serif;letter-spacing:-.04em}
+h1,h2{font-size:84px;font-weight:800;line-height:1.04;color:#f4f4f2}
+h3{font-size:44px;font-weight:700;line-height:1.1;color:#f4f4f2}
+p{font-size:32px;line-height:1.4;color:#c9c9c4}
+i{color:#cdf45a;font-style:italic;font-family:'Instrument Serif',Georgia,serif}
+.lm h1,.lm h2,.lm h3{color:#0b1200}
+.lm p{color:#1c2400}
+.lm i{color:#0b1200}
+.eb{font-size:24px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#cdf45a;margin-bottom:28px}
+.lm .eb{color:#0b1200}
+.ft{position:absolute;left:128px;bottom:56px;width:1664px;display:flex;justify-content:space-between}
+.ft p{font-size:24px;font-weight:600;color:#7a7a78}
+.lm .ft p{color:#3a4700}
+.pg::after{content:counter(page)}
+.glow{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(205,244,90,.26),rgba(205,244,90,0) 62%)}
+.logo{display:flex;align-items:center;gap:16px}
+.lg{font-size:44px;font-weight:800;color:#f4f4f2;letter-spacing:-.04em}
+.sp{flex:1}
+.row{display:flex;gap:32px}
+.col{display:flex;flex-direction:column;gap:20px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px}
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:28px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.022));border:1.5px solid rgba(255,255,255,.13);border-radius:28px;padding:40px;display:flex;flex-direction:column;gap:16px}
+.card.on{border-color:rgba(205,244,90,.55);background:linear-gradient(180deg,rgba(205,244,90,.16),rgba(205,244,90,.04))}
+.lm .card{background:rgba(11,18,0,.07);border-color:rgba(11,18,0,.25)}
+.t{font-size:32px;font-weight:700;color:#f4f4f2;line-height:1.15;letter-spacing:-.02em}
+.lm .t{color:#0b1200}
+.s{font-size:24px;line-height:1.4;color:#a3a3a0}
+.lm .s{color:#2b3a00}
+.pill{display:inline-block;align-self:flex-start;font-size:24px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#cdf45a;border:1.5px solid rgba(205,244,90,.5);background:rgba(205,244,90,.1);padding:12px 26px;border-radius:99px}
+.chip{display:inline-block;font-size:24px;font-weight:600;color:#f4f4f2;border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);padding:12px 24px;border-radius:99px}
+.btn{display:inline-block;align-self:flex-start;font-size:32px;font-weight:800;color:#0b1200;background:linear-gradient(180deg,#d7f76a,#c3ee3f);padding:22px 44px;border-radius:20px;box-shadow:0 20px 60px -10px rgba(205,244,90,.5)}
+.lm .btn{background:#0b1200;color:#cdf45a;box-shadow:none}
+.num{font-size:144px;font-weight:800;letter-spacing:-.05em;color:#cdf45a;line-height:1}
+.n2{font-size:84px;font-weight:800;letter-spacing:-.05em;color:#cdf45a;line-height:1}
+.huge{font-size:120px;font-weight:800;line-height:1.02;letter-spacing:-.045em;color:#f4f4f2}
+.lm .huge{color:#0b1200}
+.lead{font-size:32px;color:#c9c9c4;line-height:1.45}
+.lm .lead{color:#1c2400}
+.fr{border:2px dashed rgba(205,244,90,.5);border-radius:24px;background:rgba(205,244,90,.05);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px}
+.lm .fr{border-color:rgba(11,18,0,.5);background:rgba(11,18,0,.05)}
+.fr p{text-align:center}
+.bar{height:30px;border-radius:10px;background:rgba(255,255,255,.1)}
+.bar.l{background:rgba(205,244,90,.85)}
+.bar.m{background:rgba(205,244,90,.3)}
+.step{display:flex;flex-direction:column;gap:14px;border-top:4px solid #cdf45a;padding-top:28px}
+.st{font-size:24px;font-weight:700;letter-spacing:.2em;color:#cdf45a}
+table{font-size:28px;color:#f4f4f2}
+.vph{width:330px;height:587px;border:8px solid #2b2c25;border-radius:46px;overflow:hidden;background:#000;box-shadow:0 40px 90px -30px rgba(205,244,90,.4)}
+.vph img{width:330px;height:587px;object-fit:cover}
+.bw{border:1.5px solid rgba(255,255,255,.14);border-radius:22px;overflow:hidden;background:#0c0d09;display:flex;flex-direction:column}
+.bwt{display:flex;gap:10px;align-items:center;padding:14px 18px;background:#1a1b12}
+.dot{width:14px;height:14px;border-radius:50%;background:#3a3b30}
+.bwb{padding:22px 22px 18px;display:flex;flex-direction:column;gap:12px}
+.dim{color:#7a7a78}
+@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes grow{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
+.rise{animation:up .75s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*120ms)}
+.pop{animation:pop .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*120ms)}
+.fd{animation:fade .9s ease both;animation-delay:calc(var(--i,0)*120ms)}
+.gr{transform-origin:left center;animation:grow .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*120ms)}
+.gc{border-radius:26px;padding:8px;background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.03)),#0b0b0b;border:1.5px solid rgba(205,244,90,.38);box-shadow:0 40px 80px -34px rgba(0,0,0,.95),0 0 70px -30px rgba(205,244,90,.4)}
+.gc img{width:294px;height:367px;object-fit:cover;border-radius:19px}
+.gcap{display:flex;flex-direction:column;gap:2px;padding:14px 10px 8px}
+
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#000;overflow:hidden;font-family:'Inter',Arial,sans-serif}
+#view{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;background:#070707;overflow:hidden}
+#stage>section{position:absolute;left:0;top:0;width:1920px;height:1080px;display:none;overflow:hidden;counter-increment:none}
+#stage>section.on{display:flex;animation:sl .5s ease both}
+@keyframes sl{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+#stage>section aside,.th aside{display:none}
+.pg::after{content:none!important}
+x-icon{display:inline-block;flex:none}x-icon svg{width:100%;height:100%}
+x-shape{display:block}x-shape svg{width:100%;height:100%}
+a{color:inherit}
+.vwrap{position:relative}
+.vwrap video{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer}
+.vc{position:absolute;right:14px;bottom:14px;display:flex;gap:10px;z-index:3}
+.vc button{width:64px;height:64px;border-radius:50%;border:2px solid rgba(205,244,90,.7);background:rgba(7,7,7,.72);color:#cdf45a;font-size:28px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.vc button svg{width:30px;height:30px}
+.vbig{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:rgba(7,7,7,.6);color:#cdf45a;display:none;align-items:center;justify-content:center;pointer-events:none}
+.vwrap.paused .vbig{display:flex}
+.vbig svg{width:56px;height:56px}
+/* toolbar */
+#bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:6px;align-items:center;padding:8px 10px;background:rgba(15,16,12,.92);border:1px solid rgba(205,244,90,.35);border-radius:16px;backdrop-filter:blur(8px);z-index:20;transition:opacity .35s;color:#f4f4f2;font-size:14px;font-weight:600}
+#bar.hide{opacity:0;pointer-events:none}
+#bar button{background:transparent;color:#f4f4f2;border:0;border-radius:10px;padding:9px 12px;font:inherit;cursor:pointer}
+#bar button:hover{background:rgba(205,244,90,.16);color:#cdf45a}
+#bar .ct{padding:0 10px;color:#cdf45a;min-width:70px;text-align:center}
+#bar .sep{width:1px;height:22px;background:rgba(255,255,255,.18);margin:0 4px}
+.panel{position:fixed;z-index:30;background:rgba(10,11,8,.97);color:#f4f4f2;border:1px solid rgba(205,244,90,.35);border-radius:18px;display:none}
+#grid{inset:3vh 3vw;overflow:auto;padding:22px}
+#grid .gh{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-weight:700;color:#cdf45a}
+#grid .gs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.th{position:relative;border:2px solid rgba(255,255,255,.14);border-radius:10px;overflow:hidden;cursor:pointer;aspect-ratio:16/9;background:#000}
+.th:hover,.th.cur{border-color:#cdf45a}
+.th .in{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;pointer-events:none}
+.th .in section{display:flex!important;position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden}
+.th .in *{animation:none!important}
+.th b{position:absolute;left:8px;bottom:6px;background:#cdf45a;color:#0b1200;font-size:12px;padding:2px 8px;border-radius:99px;z-index:2}
+.th.hid{border-style:dashed}
+#notes{left:50%;transform:translateX(-50%);bottom:84px;width:min(900px,92vw);padding:18px 22px;font-size:17px;line-height:1.6;max-height:34vh;overflow:auto}
+#links{right:3vw;bottom:84px;width:min(420px,92vw);padding:16px}
+#links h4{color:#cdf45a;margin-bottom:10px;font-size:15px;letter-spacing:.12em;text-transform:uppercase}
+#links a{display:block;padding:11px 12px;border-radius:10px;text-decoration:none;font-weight:600;font-size:16px}
+#links a:hover{background:rgba(205,244,90,.14);color:#cdf45a}
+#links a small{display:block;font-weight:400;color:#9a9a96;font-size:13px}
+#hint{position:fixed;left:50%;top:14px;transform:translateX(-50%);font-size:13px;color:#cdf45a;background:rgba(7,7,7,.8);padding:6px 14px;border-radius:99px;z-index:25;transition:opacity .5s}
+</style>
+</head>
+<body>
+<div id="view"><div id="stage">
+<section id="cover" data-transition="fade">
+<div class="glow fd" style="left:520px;top:-180px;width:1300px;height:1300px"></div>
+<img class="fd" src="assets/img_53b9d391.jpg" alt="Rahman, founder of AdHabits, working on a laptop" style="position:absolute;left:1180px;top:0;width:740px;height:1080px;object-fit:cover">
+<div style="position:absolute;left:1180px;top:0;width:300px;height:1080px;background:linear-gradient(90deg,#070707,rgba(7,7,7,0))"></div>
+<div class="logo rise" style="--i:0"><svg width="64" height="64" viewBox="0 0 64 64" aria-label="AdHabits logo"><defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7f76a"/><stop offset="1" stop-color="#c3ee3f"/></linearGradient><linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a2a"/><stop offset="1" stop-color="#050505"/></linearGradient></defs><rect width="64" height="64" rx="14.4" fill="url(#t)"/><rect x=".4" y=".4" width="63.2" height="63.2" rx="14" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width=".8"/><path d="M14.7,48 L32,16 L49.3,48" fill="none" stroke="url(#a)" stroke-width="6.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="39.4" r="6" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.1"/><circle cx="32" cy="39.4" r="2.7" fill="#fff"/></svg><p class="lg">Ad<i>Habits</i></p></div>
+<div class="sp"></div>
+<p class="pill rise" style="--i:1">Affiliate Master Class · Live</p>
+<h1 class="rise" style="--i:2;margin-top:36px;font-size:104px;line-height:1.02">Ads se leads tak.<br><i>Ek poora system.</i></h1>
+<p class="lead rise" style="--i:3;margin-top:32px;width:980px">Affiliate marketers ke liye Meta Ads, landing pages, scripting aur editing. Aaj dekhoge hum kaise kaam karte hain.</p>
+<p class="rise" style="--i:4;font-size:24px;margin-top:40px;color:#7a7a78">Presented by Rahman, Founder · Jaipur, India · Aaj shaam 5:00 baje</p>
+<aside>[0:00 · 1 min] Namaste sabko, master class mein aane ke liye shukriya. Chat mein "Haan" likh do taaki pata chale aap sun rahe ho. Aaj ka goal simple hai: aap dekhoge AdHabits kaise kaam karta hai, humne kya banaya hai, aur end mein aap decide karoge ki hamare saath kaam karna hai ya nahi. 45 minute ka session hai. Last mein offer aur payment ka process bataunga.</aside>
+</section>
+
+<section id="agenda" class="bg2" data-transition="push">
+<p class="eb rise" style="--i:0">Aaj ka plan</p>
+<h2 class="rise" style="--i:1">45 minute. <i>5 hisse.</i></h2>
+<div class="col" style="gap:14px;margin-top:32px">
+<div class="card rise" style="--i:2;flex-direction:row;align-items:center;gap:40px;padding:18px 40px"><p class="n2" style="width:260px;font-size:54px">00–05</p><div class="col" style="gap:4px"><p class="t">Welcome, founder aur team</p><p class="s">Hum kaun hain aur kaun kaun aapke liye kaam karega</p></div></div>
+<div class="card rise" style="--i:3;flex-direction:row;align-items:center;gap:40px;padding:18px 40px"><p class="n2" style="width:260px;font-size:54px">05–15</p><div class="col" style="gap:4px"><p class="t">Asli problem aur system</p><p class="s">Affiliates kahan atakte hain, aur ek sahi lead system kaisa dikhta hai</p></div></div>
+<div class="card on rise" style="--i:4;flex-direction:row;align-items:center;gap:40px;padding:18px 40px"><p class="n2" style="width:260px;font-size:54px">15–35</p><div class="col" style="gap:4px"><p class="t">Proof of work</p><p class="s">Scripting, editing aur client landing pages, live dekhenge</p></div></div>
+<div class="card rise" style="--i:5;flex-direction:row;align-items:center;gap:40px;padding:18px 40px"><p class="n2" style="width:260px;font-size:54px">35–42</p><div class="col" style="gap:4px"><p class="t">Offer aur packages</p><p class="s">Kya milega, kis plan me, aur kaun si galatfehmiyan clear karni hain</p></div></div>
+<div class="card rise" style="--i:6;flex-direction:row;align-items:center;gap:40px;padding:18px 40px"><p class="n2" style="width:260px;font-size:54px">42–45</p><div class="col" style="gap:4px"><p class="t">Join karna aur payment</p><p class="s">Seedhe steps, phir Q&amp;A aur closing calls</p></div></div>
+</div>
+<div class="ft"><p>Ad<i>Habits</i></p><p class="pg"></p></div>
+<aside>[1:00 · 1 min] Pehle agenda: 45 minute, 5 hisse. Pehle hum aur team, phir problem aur system, phir sabse bada hissa: proof of work. Yahan aap scripting, editing aur client ke landing pages dekhoge. Uske baad offer aur packages, aur last mein payment ka process. Jo bhi sawal ho, chat mein likhte jao, last mein Q&amp;A hoga.</aside>
+</section>
+
+<section id="founder" data-transition="fade">
+<div class="row" style="gap:64px;flex:1">
+<div class="row" style="gap:20px;width:780px">
+<img class="pop" src="assets/img_218d6939.jpg" alt="Rahman having coffee at a cafe" style="--i:0;width:480px;height:792px;object-fit:cover;border-radius:32px">
+<div class="col" style="gap:20px">
+<img class="pop" style="--i:1;width:280px;height:386px;object-fit:cover;border-radius:28px" src="assets/img_69d440b2.jpg" alt="Rahman in a black blazer">
+<img class="pop" style="--i:2;width:280px;height:386px;object-fit:cover;border-radius:28px" src="assets/img_e8d6e0b6.jpg" alt="Rahman seated at an event">
+</div>
+</div>
+<div class="col" style="flex:1;justify-content:center;gap:24px">
+<p class="eb rise" style="--i:1;margin-bottom:0">Founder</p>
+<h2 class="rise" style="--i:2">Main Rahman.<br><i>AdHabits ka founder.</i></h2>
+<p class="lead rise" style="--i:3">Jaipur se. Meta Ads, landing pages aur content strategy khud karta aaya hoon, aur ab ye kaam ek team ke saath karta hoon.</p>
+<div class="row rise" style="--i:4;flex-wrap:wrap;gap:14px"><span class="chip">Meta Ads</span><span class="chip">Landing pages + Pixel</span><span class="chip">Content strategy</span><span class="chip">Editing + graphics</span></div>
+<div class="card on rise" style="--i:5;padding:28px 34px;gap:6px"><p class="t">~300 affiliate marketers ke saath kaam</p><p class="s">Sirf ek focus: affiliates ke liye ads aur lead system</p></div>
+</div>
+</div>
+<div class="ft"><p>Ad<i>Habits</i></p><p class="pg"></p></div>
+<aside>[3:00 · 2 min] Mera naam Rahman hai, Jaipur se hoon, AdHabits ka founder. Meta Ads, landing page, Pixel aur content strategy, ye sab pehle khud karta tha. Ab team ke saath karta hoon. Ab tak lagbhag 300 affiliate marketers ke saath kaam kiya hai, aur ab humara poora focus sirf affiliates par hai. Kyun? Kyunki jab ek hi cheez roz karte ho, to us mein sahi system ban jata hai. Ye photos sirf ye dikhane ke liye ki main bhi aapki tarah ek insaan hoon jo seekhte seekhte yahan tak aaya.</aside>
+</section>
+
+<section id="team" data-transition="push">
+<p class="eb rise" style="--i:0">The people behind your ads</p>
+<h2 class="rise" style="--i:1">Meet the <i>AdHabits team.</i></h2>
+<p class="lead rise" style="--i:2;margin-top:14px;font-size:28px">Ads, landing pages, sales aur delivery: ek focused team, ek hi kaam, aapka Meta Ads system.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:24px;margin-top:40px">
+<div class="gc rise" style="--i:3"><img src="assets/team_adil.jpg" alt="Adil Khan, Sales and Closing Lead"><div class="gcap"><p class="t" style="font-size:28px">Adil <i style="font-size:1.05em">Khan</i></p><p class="s" style="color:#cdf45a;font-weight:700">Sales &amp; Closing Lead</p></div></div>
+<div class="gc rise" style="--i:4"><img src="assets/team_salma.jpg" alt="Salma, Delivery Lead"><div class="gcap"><p class="t" style="font-size:28px">Salma</p><p class="s" style="color:#cdf45a;font-weight:700">Delivery Lead</p></div></div>
+<div class="gc rise" style="--i:5"><img src="assets/team_shabnam.jpg" alt="Shabnam Parveen, Ads and Landing Pages"><div class="gcap"><p class="t" style="font-size:28px">Shabnam <i style="font-size:1.05em">Parveen</i></p><p class="s" style="color:#cdf45a;font-weight:700">Ads &amp; Landing Pages</p></div></div>
+<div class="gc rise" style="--i:6"><img src="assets/team_rehaan.jpg" alt="Rehaan, Content Strategy and Planning"><div class="gcap"><p class="t" style="font-size:28px">Rehaan</p><p class="s" style="color:#cdf45a;font-weight:700">Content Strategy</p></div></div>
+<div class="gc rise" style="--i:7"><img src="assets/team_group.jpg" alt="The AdHabits team at work"><div class="gcap"><p class="t" style="font-size:28px">The AdHabits <i style="font-size:1.05em">Team</i></p><p class="s" style="color:#cdf45a;font-weight:700">One team. One goal.</p></div></div>
+</div>
+<div class="ft"><p>Ad<i>Habits</i></p><p class="pg"></p></div>
+<aside>[5:00 · 2 min] Ab team se milo, bilkul waise jaise landing page par dikhti hai. Adil Khan sales aur closing lead hain: calls, closing, webinars. Salma delivery lead hain: backend, delivery, quality. Shabnam Parveen ads aur landing pages dekhti hain: Meta Ads, landing pages, Pixel. Rehaan content strategy aur planning: ideas, hooks, scripts, calendar. Ek team, ek goal. Aap jab client banoge, to yahi team aapke liye kaam karegi. Adil bhai aaj closing calls mein bhi saath honge.</aside>
+</section>
+
+<section id="hook" class="lm" data-transition="fade">
+<div class="glow" style="left:1100px;top:-260px;width:1100px;height:1100px;background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,0) 62%)"></div>
+<p class="eb rise" style="--i:0">Part 1 · Problem</p>
+<div class="sp"></div>
+<h1 class="huge rise" style="--i:1;font-size:132px">Ad chalana ek kaam hai.<br><i>Leads close karna doosra.</i></h1>
+<p class="lead rise" style="--i:3;margin-top:44px;width:1200px;font-size:36px">Jab dono kaam ek hi insaan karta hai, ek hamesha adhoora rehta hai. Aksar wo kaam jo paisa laata hai: closing.</p>
+<div class="sp"></div>
+<div class="ft"><p>Ad<i>Habits</i></p><p class="pg"></p></div>
+<aside>[7:00 · 1 min] Ek sawal poochta hoon: aap ads chalate ho ya leads close karte ho? Zyadatar affiliates dono karne ki koshish karte hain. Ads ka time, tech ka time, phir leads ko follow-up. Aur end mein closing ke liye energy hi nahi bachti. Ye slide ek cheez yaad dilane ke liye hai: ad chalana ek kaam hai, aur leads close karna doosra. Dono ko alag sambhalna padta hai.</aside>
+</section>
+
+<section id="pains" class="bg2" data-transition="push">
+<p class="eb rise" style="--i:0">Asli problem</p>
+<h2 class="rise" style="--i:1">Affiliates <i>kahan atakte hain?</i></h2>
+<div class="g3" style="margin-top:56px">
+<div class="card rise" style="--i:2;gap:20px;padding:52px 44px"><p class="n2">01</p><p class="t" style="font-size:40px">Ads ka time</p><p class="lead" style="font-size:30px">Creative, targeting, budget aur roz ka check. Ye poora time maangta hai, aur seekhne mein bhi.</p></div>
+<div class="card rise" style="--i:3;gap:20px;padding:52px 44px"><p class="n2">02</p><p class="t" style="font-size:40px">Tech ka dard</p><p class="lead" style="font-size:30px">Landing page, Pixel, form, tracking. Ek galti hui aur data gayab, ya ads sahi jagah optimize hi nahi hue.</p></div>
+<div class="card rise" style="--i:4;gap:20px;padding:52px 44px"><p class="n2">03</p><p class="t" style="font-size:40px">Follow-up</p><p class="lead" style="font-size:30px">Lead aa gayi, par call, WhatsApp aur closing ke liye time aur system dono kam pad jaate hain.</p></div>
+</div>
+<div class="card on rise" style="--i:6;margin-top:36px;flex-direction:row;align-items:center;gap:28px;padding:30px 40px"><x-icon name="Lightbulb" style="color:#cdf45a;width:52px;height:52px"></x-icon><p class="t">Isiliye hum sirf pehle do kaam sambhalte hain. <i>Closing aapka.</i></p></div>
+<div class="ft"><p>Ad<i>Habits</i></p><p class="pg"></p></div>
+<aside>[8:00 · 2 min] Teen jagah affiliates atakte hain. Ek: ads ka time. Creative, targeting, budget, roz ka check, ye sab time khata hai. Do: tech. Landing page, Pixel, form, tracking: ek galti aur sab bekaar. Teen: follow-up. Lead aa gayi par call aur closing ka time nahi bachta. Isliye humne decide kiya ki hum pehle do kaam sambhalenge: ads aur tech. Closing aapka kaam hai, aur wahi aapko paisa dilata hai.</aside>
+</section>
+
+<section id="ways" data-transition="fade">
+<p class="eb rise" style="--i:0">Teen raaste</p>
+<h2 class="rise" style="--i:1">Aap kaunsa raasta <i>chunoge?</i></h2>
+<table class="rise" style="--i:2;margin-top:48px;width:1664px;font-size:32px">
+<tr style="background:rgba(255,255,255,.06)"><th style="width:26%;text-align:left;font-size:28px;color:#a3a3a0;padding:24px 30px">&nbsp;</th><th style="text-align:left;font-size:32px;padding:24px 30px">Khud karo</th><th style="text-align:left;font-size:32px;padding:24px 30px">Leads kharido</th><th style="text-align:left;font-size:32px;color:#cdf45a;padding:24px 30px">AdHabits system</th></tr>
+<tr><td style="color:#a3a3a0;padding:24px 30px">Ads aur page</td><td style="padding:24px 30px">Aap khud banate ho</td><td style="padding:24px 30px">Seller ke paas</td><td style="color:#cdf45a;font-weight:700;padding:24px 30px">Hum banate hain</td></tr>
+<tr style="background:rgba(255,255,255,.04)"><td style="color:#a3a3a0;padding:24px 30px">Aapka time</td><td style="padding:24px 30px">Bahut zyada</td><td style="padding:24px 30px">Kam</td><td style="color:#cdf45a;font-weight:700;padding:24px 30px">Sirf calling aur closing</td></tr>
+<tr><td style="color:#a3a3a0;padding:24px 30px">Data kiska?</td><td style="padding:24px 30px">Aapka</td><td style="padding:24px 30px">Aksar seller ka</td><td style="color:#cdf45a;font-weight:700;padding:24px 30px">Aapka, aapke naam ke page par</td></tr>
+<tr style="background:rgba(255,255,255,.04)"><td style="color:#a3a3a0;padding:24px 30px">Control</td><td style="padding:24px 30px">Poora</td><td style="padding:24px 30px">Kam</td><td style="color:#cdf45a;font-weight:700;padding:24px 30px">Poora, bina tech ke bojh ke</td></tr>
+</table>
+<p class="s rise" style="--i:4;margin-top:28px">Teeno raaste sahi ho sakte hain. Sawal ye hai ki aapka time kahan zyada kaam aata hai.</p>
+<div class="ft"><p>Ad<i>Habits</i></p><p class="pg"></p></div>
+<aside>[10:00 · 2 min] Teen raaste hain. Khud karo: poora control, par bahut time aur seekhna. Leads kharido: time bachta hai, par data aksar seller ka hota hai aur quality par control kam. Teesra: system. Hum ads aur page aapke naam par banate hain, data aapka rehta hai, aur aap sirf calling aur closing par focus karte ho. Kisi ko bura mat bolo yahan; bas ye batao ki har raaste ka trade-off kya hai.</aside>
+</section>
+
+<section id="system" class="bg2" data-transition="push">
+<p class="eb rise" style="--i:0">Humara system</p>
+<h2 class="rise" style="--i:1">Ad se call tak. <i>Ek seedhi line.</i></h2>
+<div style="display:flex;align-items:center;gap:14px;margin-top:64px">
+<div class="card rise" style="--i:2;flex:1;padding:30px 26px"><p class="st">01</p><p class="t">Meta Ad</p><p class="s">Sahi creative aur targeting se log aate hain</p></div>
+<x-shape class="fd" style="--i:3;width:40px;height:28px" kind="arrow-right"></x-shape>
+<div class="card rise" style="--i:4;flex:1;padding:30px 26px"><p class="st">02</p><p class="t">Landing page</p><p class="s">Aapke naam ka coded page, Pixel ke saath</p></div>
+<x-shape class="fd" style="--i:5;width:40px;height:28px" kind="arrow-right"></x-shape>
+<div class="card rise" style="--i:6;flex:1;padding:30px 26px"><p class="st">03</p><p class="t">Form</p><p class="s">Naam aur phone number, bas</p></div>
+<x-shape class="fd" style="--i:7;width:40px;height:28px" kind="arrow-right"></x-shape>
+<div class="card rise" style="--i:8;flex:1;padding:30px 26px"><p class="st">04</p><p class="t">WhatsApp + Sheet</p><p class="s">Lead Google Sheet me, aur chat WhatsApp par</p></div>
+<x-shape class="fd" style="--i:9;width:40px;height:28px" kind="arrow-right"></x-shape>
+<div class="card on rise" style="--i:10;flex:1;padding:30px 26px"><p class="st">05</p><p class="t">Aap</p><p class="s">Call karo, baat karo, close karo</p></div>
+</div>
+<div class="row rise" style="--i:11;margin-top:56px;gap:18px"><span class="chip">Pixel tracking</span><span class="chip">Mobile-first page</span><span class="chip">Data aapka</span><span class="chip">Har step ek jagah</span></div>
+<div class="ft"><p>Ad<i>Habits</i></p><p class="pg"></p></div>
+<aside>[12:00 · 3 min] Ye humara poora system hai, ek seedhi line mein. Ek: Meta Ad, jahan se log aate hain. Do: landing page, aapke naam ka coded page, Pixel ke saath. Teen: form, sirf naam aur phone. Chaar: form submit hote hi lead Google Sheet mein save hoti hai aur person WhatsApp par aapse baat shuru karta hai. Paanch: yahan se aap shuru hote ho: call, baat, close. Pura setup hum karte hain. Aapko ek bhi step manually jodna nahi padta.</aside>
+</section>
+
+<section id="d2" class="lm" data-transition="fade">
+<div class="glow" style="left:-300px;top:380px;width:1100px;height:1100px;background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,0) 62%)"></div>
+<p class="eb rise" style="--i:0">Part 2 · Proof of work</p>
+<div class="sp"></div>
+<h1 class="huge rise" style="--i:1;font-size:140px">Ab dekhte hain<br><i>kaam kaisa dikhta hai.</i></h1>
+<p class="lead rise" style="--i:3;margin-top:44px;width:1200px;font-size:36px">Scripting, editing aur landing pages. Slides nahi, asli kaam.</p>
+<div class="sp"></div>
+<div class="row rise" style="--i:4;gap:18px"><span class="chip" style="color:#0b1200;border-color:rgba(11,18,0,.35);background:rgba(11,18,0,.06)">Scripting</span><span class="chip" style="color:#0b1200;border-color:rgba(11,18,0,.35);background:rgba(11,18,0,.06)">Editing</span><span class="chip" style="color:#0b1200;border-color:rgba(11,18,0,.35);background:rgba(11,18,0,.06)">Landing pages</span></div>
+<div class="ft"><p>Ad<i>Habits</i></p><p class="pg"></p></div>
+<aside>[15:00 · 20 min block] Ab sabse important hissa: kaam dikhane ka. Pehle scripting aur editing ke reels, phir client ke landing pages. Ye pura hissa lagbhag 20 minute ka hai. Yahan tak jo bola, wo baatein thi; ab dikhata hoon.</aside>
+</section>
+
+<section id="script" class="bg2" data-transition="push">
+<p class="eb rise" style="--i:0">Scripting</p>
+<h2 class="rise" style="--i:1">Script se reel tak. <i>6 step.</i></h2>
+<div class="g3" style="margin-top:72px;row-gap:64px">
+<div class="step rise" style="--i:2"><p class="st">01</p><p class="t" style="font-size:42px">Idea aur angle</p><p class="s" style="font-size:28px">Audience kaun hai, usse kya dikhna chahiye. Rehaan content planning se shuru karte hain.</p></div>
+<div class="step rise" style="--i:3"><p class="st">02</p><p class="t" style="font-size:42px">Hook, pehle 3 second</p><p class="s" style="font-size:28px">Pehli line scroll rokti hai. Har reel ka hook alag likhte aur test karte hain.</p></div>
+<div class="step rise" style="--i:4"><p class="st">03</p><p class="t" style="font-size:42px">Script</p><p class="s" style="font-size:28px">Hinglish me, bolne wali bhasha. Chhote vaakya, ek idea, aur saaf CTA.</p></div>
+<div class="step rise" style="--i:5"><p class="st">04</p><p class="t" style="font-size:42px">Shoot guide</p><p class="s" style="font-size:28px">Kahan khade ho, kya bolna hai, kaun sa B-roll chahiye. Phone se bhi kaam ho jaata hai.</p></div>
+<div class="step rise" style="--i:6"><p class="st">05</p><p class="t" style="font-size:42px">Edit</p><p class="s" style="font-size:28px">Captions, motion graphics, sound aur pace. Har cut ka matlab hota hai.</p></div>
+<div class="step rise" style="--i:7"><p class="st">06</p><p class="t" style="font-size:42px">Post aur review</p><p class="s" style="font-size:28px">Upload ke baad dekhte hain kya chala, aur agla reel usse behtar banate hain.</p></div>
+</div>
+<div class="ft"><p>Ad<i>Habits</i></p><p class="pg"></p></div>
+<aside>[15:00 · 2 min] Reel banane ka process 6 step mein hai. Idea aur angle: Rehaan audience ke hisaab se plan karte hain. Hook: pehle 3 second. Script: Hinglish mein, bolne wali bhasha. Shoot guide: aapko kya bolna hai aur kahan khade hona hai. Edit: captions, motion graphics, sound, pace. Aur last mein post ke baad review. Ab agli slides mein dekho ki ye process ka result kaisa dikhta hai.</aside>
+</section>
+
+<section id="reels1" data-transition="fade">
+<div style="display:flex;gap:56px;align-items:center;flex:1">
+<div class="col" style="width:500px;gap:24px">
+<p class="eb rise" style="--i:0;margin-bottom:0">Scripting + Editing</p>
+<h2 class="rise" style="--i:1;font-size:72px">Reels jo <i>rukne par majboor</i> karein.</h2>
+<p class="lead rise" style="--i:2;font-size:28px">Hook, captions, motion graphics aur sound. Script se final edit tak sab ek team ke haath me.</p>
+<div class="row rise" style="--i:3;flex-wrap:wrap;gap:12px"><span class="chip">Hook</span><span class="chip">Captions</span><span class="chip">Motion graphics</span></div>
+<p class="s rise" style="--i:4">Phone par click karo, clip chalegi ya ruk jayegi.</p>
+</div>
+<div class="row" style="gap:28px;flex:1;justify-content:flex-end">
+<div class="col pop" style="--i:2;gap:14px;align-items:center"><div class="vph"><img src="assets/img_bcab5ccf.jpg" data-video="assets/reel_shagufta1.mp4" alt="Reel sample: Shagufta, version 1"></div><p class="s">Reel · Shagufta</p></div>
+<div class="col pop" style="--i:3;gap:14px;align-items:center"><div class="vph"><img src="assets/img_3e20f7f3.jpg" data-video="assets/reel_shagufta2.mp4" alt="Reel sample: Shagufta, pearl and burgundy edit"></div><p class="s">Reel · Shagufta, v2</p></div>
+<div class="col pop" style="--i:4;gap:14px;align-items:center"><div class="vph"><img src="assets/img_743fbc38.jpg" data-video="assets/reel_arshiya.mp4" alt="Reel sample: Arshiya"></div><p class="s">Reel · Arshiya</p></div>
+</div>
+</div>
+<div class="ft"><p>Ad<i>Habits</i></p><p class="pg"></p></div>
+<aside>[17:00 · 3 min] Ye teen reels hain jinki scripting aur editing humne ki. Dhyan se dekho: hook pehle 3 second mein, captions screen par, motion graphics aur sound. Har reel ek story kehti hai, sirf clips jodna nahi hai. Ek-ek reel 20-30 second chalne do, phir bolo: "Is tarah ki scripting aur editing aapke liye bhi hogi." Note: ye reels sirf scripting aur editing ka quality sample hain, inme dikhne wale numbers ya claims ko apne results ki tarah present mat karna.</aside>
+</section>
+
+<section id="reels2" class="bg2" data-transition="push">
+<div style="display:flex;gap:56px;align-items:center;flex:1">
+<div class="col" style="width:500px;gap:24px">
+<p class="eb rise" style="--i:0;margin-bottom:0">Scripting + Editing</p>
+<h2 class="rise" style="--i:1;font-size:72px">Har style ka <i>alag andaaz.</i></h2>
+<p class="lead rise" style="--i:2;font-size:28px">Talking-head, graphics-led aur event B-roll. Teeno me script alag, edit alag, par quality ek jaisi.</p>
+<div class="row rise" style="--i:3;flex-wrap:wrap;gap:12px"><span class="chip">Talking head</span><span class="chip">B-roll</span><span class="chip">Graphics</span></div>
+<p class="s rise" style="--i:4">Phone par click karo, clip chalegi ya ruk jayegi.</p>
+</div>
+<div class="row" style="gap:28px;flex:1;justify-content:flex-end">
+<div class="col pop" style="--i:2;gap:14px;align-items:center"><div class="vph"><img src="assets/img_3ffe3c6b.jpg" data-video="assets/reel_mariya.mp4" alt="Reel sample: Mariya at an event"></div><p class="s">Reel · Mariya</p></div>
+<div class="col pop" style="--i:3;gap:14px;align-items:center"><div class="vph"><img src="assets/img_f202687b.jpg" data-video="assets/reel_pavan1.mp4" alt="Reel sample: Pavan, talking to camera"></div><p class="s">Reel · Pavan, 1</p></div>
+<div class="col pop" style="--i:4;gap:14px;align-items:center"><div class="vph"><img src="assets/img_7a788503.jpg" data-video="assets/reel_pavan2.mp4" alt="Reel sample: Pavan, second edit"></div><p class="s">Reel · Pavan, 2</p></div>
+</div>
+</div>
+<div class="ft"><p>Ad<i>Habits</i></p><p class="pg"></p></div>
+<aside>[20:00 · 3 min] Ye teen aur reels. Pehla event B-roll style hai, baaki do talking-head with graphics. Dhyan do: har style ki script alag likhi gayi hai, edit alag hai, par quality ek jaisi hai. Agar aap hamare saath aate ho, to aapke offer ke hisaab se isi tarah script aur edit milega. Note: ye sirf scripting aur editing ke sample hain; inme jo numbers dikhte hain unhe humare results ki tarah present mat karna.</aside>
+</section>
+
+<section id="reels3" class="bg2" data-transition="push">
+<div style="display:flex;gap:56px;align-items:center;flex:1">
+<div class="col" style="width:440px;gap:24px">
+<p class="eb rise" style="--i:0;margin-bottom:0">Scripting + Editing</p>
+<h2 class="rise" style="--i:1;font-size:72px">Wide ho ya <i>vertical.</i></h2>
+<p class="lead rise" style="--i:2;font-size:28px">Har format me hook, captions aur motion graphics. Yahan Rahman ke apne do reels.</p>
+<div class="row rise" style="--i:3;flex-wrap:wrap;gap:12px"><span class="chip">Wide 16:9</span><span class="chip">Vertical 9:16</span><span class="chip">Lime graphics</span></div>
+<p class="s rise" style="--i:4">Click karo, clip chalegi ya ruk jayegi.</p>
+</div>
+<div class="row" style="gap:36px;flex:1;justify-content:flex-end;align-items:center">
+<div class="col pop" style="--i:2;gap:14px;align-items:center"><div style="width:760px;height:428px;border:8px solid #2b2c25;border-radius:26px;overflow:hidden;background:#000;box-shadow:0 40px 90px -30px rgba(205,244,90,.4)"><img src="assets/still_skills.jpg" data-video="assets/reel_skills.mp4" alt="Reel sample: wide format, skills and income talk" style="width:760px;height:428px;object-fit:cover"></div><p class="s">Reel · Skills (wide)</p></div>
+<div class="col pop" style="--i:3;gap:14px;align-items:center"><div class="vph"><img src="assets/still_rahman.jpg" data-video="assets/reel_rahman.mp4" alt="Reel sample: Rahman, vertical reel"></div><p class="s">Reel · Rahman 17 to 18</p></div>
+</div>
+</div>
+<div class="ft"><p>Ad<i>Habits</i></p><p class="pg"></p></div>
+<aside>[22:00 · 2 min] Ye do reels mere apne hain. Ek wide format, ek vertical. Dono me wahi system: hook, captions, lime graphics, sound. Note: inme jo baatein ya numbers hain wo mere apne content ke hain, ise AdHabits ke client results ki tarah present mat karna. Sirf scripting aur editing ka sample hai.</aside>
+</section>
+
+<section id="editing" data-transition="fade">
+<p class="eb rise" style="--i:0">Editing standard</p>
+<h2 class="rise" style="--i:1">Har reel me <i>4 cheezein</i> pakki.</h2>
+<div class="g4" style="margin-top:56px">
+<div class="card rise" style="--i:2;gap:18px;padding:48px 36px"><x-icon name="Lightning" style="color:#cdf45a;width:60px;height:60px"></x-icon><p class="t" style="font-size:44px">Hook</p><p class="s" style="font-size:28px">Pehle 3 second me scroll rokne wali line aur visual.</p></div>
+<div class="card rise" style="--i:3;gap:18px;padding:48px 36px"><x-icon name="Chat" style="color:#cdf45a;width:60px;height:60px"></x-icon><p class="t" style="font-size:44px">Captions</p><p class="s" style="font-size:28px">Bina sound ke bhi samajh aaye. Padhne me aasaan, sahi jagah.</p></div>
+<div class="card rise" style="--i:4;gap:18px;padding:48px 36px"><x-icon name="Play" style="color:#cdf45a;width:60px;height:60px"></x-icon><p class="t" style="font-size:44px">Motion graphics</p><p class="s" style="font-size:28px">Cards, UI aur text animation jo point ko saaf dikhate hain.</p></div>
+<div class="card rise" style="--i:5;gap:18px;padding:48px 36px"><x-icon name="Activity" style="color:#cdf45a;width:60px;height:60px"></x-icon><p class="t" style="font-size:44px">Sound aur pace</p><p class="s" style="font-size:28px">Cuts, music aur silence ka sahi balance, bore hone se pehle.</p></div>
+</div>
+<div class="card on rise" style="--i:7;margin-top:48px;flex-direction:row;align-items:center;gap:28px;padding:28px 40px"><p class="t" style="font-size:40px">Rehaan script → Editor → Review → <i>Final reel.</i></p></div>
+<div class="ft"><p>Ad<i>Habits</i></p><p class="pg"></p></div>
+<aside>[23:00 · 2 min] Har reel mein 4 cheezein pakki hoti hain. Hook, captions, motion graphics aur sound plus pace. Process bhi simple hai: Rehaan script likhte hain, editor edit karta hai, hum review karte hain, phir final reel aapko milti hai.</aside>
+</section>
+
+<section id="lpgrid" class="bg2" data-transition="push">
+<p class="eb rise" style="--i:0">Landing pages</p>
+<h2 class="rise" style="--i:1">Client pages. <i>Aapke naam ke.</i></h2>
+<div class="g3" style="margin-top:44px;gap:28px">
+<div class="bw rise" style="--i:2"><div class="bwt"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div><div class="bwb"><div class="bar l" style="width:58%;height:28px"></div><div class="bar" style="width:92%;height:28px"></div><div class="bar m" style="width:74%;height:28px"></div><p class="t" style="margin-top:8px;font-size:36px">Eshita</p><p class="s" style="letter-spacing:-.02em">eshita-six.vercel.app</p></div></div>
+<div class="bw rise" style="--i:3"><div class="bwt"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div><div class="bwb"><div class="bar l" style="width:58%;height:28px"></div><div class="bar" style="width:92%;height:28px"></div><div class="bar m" style="width:74%;height:28px"></div><p class="t" style="margin-top:8px;font-size:36px">Arshiya Khan</p><p class="s" style="letter-spacing:-.03em">arshiya-khan-by-adhabits.vercel.app</p></div></div>
+<div class="bw rise" style="--i:4"><div class="bwt"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div><div class="bwb"><div class="bar l" style="width:58%;height:28px"></div><div class="bar" style="width:92%;height:28px"></div><div class="bar m" style="width:74%;height:28px"></div><p class="t" style="margin-top:8px;font-size:36px">Shahnaj Bano</p><p class="s" style="letter-spacing:-.02em">shahnaj-bano.vercel.app</p></div></div>
+<div class="bw rise" style="--i:5"><div class="bwt"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div><div class="bwb"><div class="bar l" style="width:58%;height:28px"></div><div class="bar" style="width:92%;height:28px"></div><div class="bar m" style="width:74%;height:28px"></div><p class="t" style="margin-top:8px;font-size:36px">Pavan Ajmera</p><p class="s" style="letter-spacing:-.02em">pavan-ajmera.vercel.app</p></div></div>
+<div class="bw rise" style="--i:6"><div class="bwt"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div><div class="bwb"><div class="bar l" style="width:58%;height:28px"></div><div class="bar" style="width:92%;height:28px"></div><div class="bar m" style="width:74%;height:28px"></div><p class="t" style="margin-top:8px;font-size:36px">Mohsina Sultana</p><p class="s" style="letter-spacing:-.02em">mohsina-sultana.vercel.app</p></div></div>
+<div class="bw rise" style="--i:7;border-color:rgba(205,244,90,.55)"><div class="bwt"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div><div class="bwb"><div class="bar l" style="width:58%;height:28px"></div><div class="bar" style="width:92%;height:28px"></div><div class="bar m" style="width:74%;height:28px"></div><p class="t" style="margin-top:8px;font-size:36px">Hifzurrahman</p><p class="s" style="letter-spacing:-.02em">hifzurrahman.vercel.app</p></div></div>
+</div>
+<div class="ft"><p>Ad<i>Habits</i></p><p class="pg"></p></div>
+<aside>[25:00 · 2 min] Ye kuch client pages hain: Eshita, Arshiya Khan, Shahnaj Bano, Pavan Ajmera, Mohsina Sultana, aur mera apna Hifzurrahman ka page. Har page us client ke naam par bana hai, coded hai, Pixel aur form ke saath. Agli slide mein dikhata hoon ki ek page ke andar kya hota hai, aur uske baad kuch pages live khol kar dikhaunga. [Tip: Present se pehle in 6 cards ke andar apne page ka screenshot daal sakte ho, editor me Add image se.]</aside>
+</section>
+
+<section id="lpanat" data-transition="fade">
+<div class="row" style="gap:64px;flex:1;align-items:center">
+<div class="bw pop" style="--i:0;width:760px;height:792px">
+<div class="bwt"><span class="dot"></span><span class="dot"></span><span class="dot"></span><p class="s" style="margin-left:18px;color:#7a7a78">aapka-naam.vercel.app</p></div>
+<div style="padding:34px 36px;display:flex;flex-direction:column;gap:22px;flex:1">
+<div class="bar l" style="width:70%;height:34px"></div>
+<div class="bar" style="width:95%;height:34px"></div>
+<div style="height:250px;border-radius:20px;background:linear-gradient(135deg,rgba(205,244,90,.18),rgba(255,255,255,.04));border:1.5px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center"><x-icon name="Play" style="color:#cdf45a;width:84px;height:84px"></x-icon></div>
+<div style="display:flex;flex-direction:column;gap:14px;border:1.5px solid rgba(205,244,90,.45);border-radius:20px;padding:24px;background:rgba(205,244,90,.05)">
+<div class="bar" style="height:44px"></div>
+<div class="bar" style="height:44px"></div>
+<p style="font-size:26px;font-weight:800;color:#0b1200;background:linear-gradient(180deg,#d7f76a,#c3ee3f);border-radius:14px;padding:14px 0;text-align:center">Send on WhatsApp</p>
+</div>
+</div>
+</div>
+<div class="col" style="flex:1;gap:26px">
+<p class="eb rise" style="--i:1;margin-bottom:0">Ek page ke andar</p>
+<h2 class="rise" style="--i:2;font-size:68px">Har page me <i>4 cheezein.</i></h2>
+<div class="row rise" style="--i:3;gap:24px;align-items:flex-start"><p class="n2" style="font-size:56px;width:84px">1</p><div class="col" style="gap:4px"><p class="t">Headline aur hook</p><p class="s">Pehli screen par hi saaf ho ki offer kya hai</p></div></div>
+<div class="row rise" style="--i:4;gap:24px;align-items:flex-start"><p class="n2" style="font-size:56px;width:84px">2</p><div class="col" style="gap:4px"><p class="t">Video ya proof</p><p class="s">Aapki baat, aapki awaaz me, trust banane ke liye</p></div></div>
+<div class="row rise" style="--i:5;gap:24px;align-items:flex-start"><p class="n2" style="font-size:56px;width:84px">3</p><div class="col" style="gap:4px"><p class="t">Chhota form</p><p class="s">Sirf naam aur phone, taaki bharna aasaan ho</p></div></div>
+<div class="row rise" style="--i:6;gap:24px;align-items:flex-start"><p class="n2" style="font-size:56px;width:84px">4</p><div class="col" style="gap:4px"><p class="t">WhatsApp + Sheet + Pixel</p><p class="s">Lead Sheet me save, chat WhatsApp par, event Meta ko</p></div></div>
+</div>
+</div>
+<div class="ft"><p>Ad<i>Habits</i></p><p class="pg"></p></div>
+<aside>[27:00 · 3 min] Ek landing page ke andar 4 cheezein hoti hain. Ek: headline aur hook, pehli screen par offer saaf. Do: video ya proof, taaki trust bane. Teen: chhota form, sirf naam aur phone. Chaar: "Send on WhatsApp" dabate hi lead Google Sheet mein save hoti hai, WhatsApp khulta hai aur Pixel Meta ko event bhejta hai. Ye wahi page hai jo aapke naam par banega.</aside>
+</section>
+
+<section id="lplive" class="lm" data-transition="fade">
+<div class="glow" style="left:1000px;top:-300px;width:1100px;height:1100px;background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,0) 62%)"></div>
+<p class="eb rise" style="--i:0">Live demo</p>
+<h2 class="rise" style="--i:1;font-size:104px">Ab <i>live dekho.</i></h2>
+<p class="lead rise" style="--i:2;margin-top:20px;font-size:30px">Ye links browser me khol kar dikhana hai. Form, video aur WhatsApp flow tak.</p>
+<div class="g2" style="margin-top:48px;gap:22px 36px">
+<div class="card rise" style="--i:3;padding:26px 34px;gap:4px"><p class="t">Eshita</p><p class="s"><a href="https://eshita-six.vercel.app/">eshita-six.vercel.app</a></p></div>
+<div class="card rise" style="--i:4;padding:26px 34px;gap:4px"><p class="t">Arshiya Khan</p><p class="s"><a href="https://arshiya-khan-by-adhabits.vercel.app/">arshiya-khan-by-adhabits.vercel.app</a></p></div>
+<div class="card rise" style="--i:5;padding:26px 34px;gap:4px"><p class="t">Shahnaj Bano</p><p class="s"><a href="https://shahnaj-bano.vercel.app/">shahnaj-bano.vercel.app</a></p></div>
+<div class="card rise" style="--i:6;padding:26px 34px;gap:4px"><p class="t">Pavan Ajmera</p><p class="s"><a href="https://pavan-ajmera.vercel.app/">pavan-ajmera.vercel.app</a></p></div>
+<div class="card rise" style="--i:7;padding:26px 34px;gap:4px"><p class="t">Mohsina Sultana</p><p class="s"><a href="https://mohsina-sultana.vercel.app/">mohsina-sultana.vercel.app</a></p></div>
+<div class="card rise" style="--i:8;padding:26px 34px;gap:4px"><p class="t">Hifzurrahman</p><p class="s"><a href="https://hifzurrahman.vercel.app/">hifzurrahman.vercel.app</a></p></div>
+</div>
+<div class="ft"><p>Ad<i>Habits</i></p><p class="pg"></p></div>
+<aside>[30:00 · 4 min] Ab slideshow chhodo aur browser mein 2-3 pages live kholo. Dikhao: page kaise khulta hai mobile par, form kaise bharte hain, "Send on WhatsApp" dabane par WhatsApp kaise khulta hai. Baaki clients ke pages aap manually bhi dikha sakte ho. Har page ke baad ek line: "Ye page us client ke naam par bana hai."</aside>
+</section>
+
+<section id="working" class="bg2" data-transition="push">
+<p class="eb rise" style="--i:0">Process</p>
+<h2 class="rise" style="--i:1">Hamare saath kaam <i>kaise hota hai.</i></h2>
+<div class="g4" style="margin-top:96px;row-gap:28px">
+<div class="step rise" style="--i:2"><p class="st">STEP 01</p><p class="t" style="font-size:42px">Onboarding</p><p class="s" style="font-size:28px">Aapka offer, audience aur goal samajhte hain. Salma delivery shuru karti hain.</p></div>
+<div class="step rise" style="--i:3"><p class="st">STEP 02</p><p class="t" style="font-size:42px">Setup</p><p class="s" style="font-size:28px">Landing page, Pixel, Google Sheet aur 2 ad copies taiyaar hote hain.</p></div>
+<div class="step rise" style="--i:4"><p class="st">STEP 03</p><p class="t" style="font-size:42px">Launch</p><p class="s" style="font-size:28px">Ads live hote hain, tracking check hoti hai, WhatsApp flow test hota hai.</p></div>
+<div class="step rise" style="--i:5"><p class="st">STEP 04</p><p class="t" style="font-size:42px">Optimise + Mentorship</p><p class="s" style="font-size:28px">Ads optimise hote hain, aur aapko lead handle karne ki guidance milti hai.</p></div>
+</div>
+<div class="card rise" style="--i:7;margin-top:96px;padding:40px 48px;gap:6px"><p class="t" style="font-size:40px">Ad budget aapka apna hota hai.</p><p class="s" style="font-size:28px">Meta ad budget alag se Meta ko jaata hai. Hum use control me aapko dikhate rehte hain.</p></div>
+<div class="ft"><p>Ad<i>Habits</i></p><p class="pg"></p></div>
+<aside>[34:00 · 2 min] Kaam 4 step mein hota hai. Onboarding: aapka offer aur audience samajhte hain. Setup: page, Pixel, Sheet aur ad copies. Launch: ads live, tracking aur WhatsApp flow test. Optimise aur mentorship: ads sudharte hain aur aapko lead handle karna sikhate hain. Ek zaroori baat: Meta ad budget alag hai, wo aap Meta ko dete ho, hum sirf manage karte hain. Koi hidden cheez nahi.</aside>
+</section>
+
+<section id="d3" class="lm" data-transition="fade">
+<div class="glow" style="left:-300px;top:380px;width:1100px;height:1100px;background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,0) 62%)"></div>
+<p class="eb rise" style="--i:0">Part 3 · Offer</p>
+<div class="sp"></div>
+<h1 class="huge rise" style="--i:1;font-size:140px">Ab baat<br><i>aapke liye.</i></h1>
+<p class="lead rise" style="--i:3;margin-top:44px;width:1200px;font-size:36px">Jo dekha, wo sab ek package me. Seedhi baat, saaf scope.</p>
+<div class="sp"></div>
+<div class="ft"><p>Ad<i>Habits</i></p><p class="pg"></p></div>
+<aside>[36:00] Ab tak aapne dekha hum kya banate hain. Ab seedhi baat: aapke liye ye sab ek package mein kaise milega.</aside>
+</section>
+
+<section id="package" class="bg2" data-transition="push">
+<p class="eb rise" style="--i:0">What we do for you</p>
+<h2 class="rise" style="--i:1">Aapka <i>Done-For-You</i> Package</h2>
+<div class="col" style="gap:16px;margin-top:40px">
+<div class="card rise" style="--i:2;flex-direction:row;align-items:center;gap:36px;padding:24px 40px"><p class="n2" style="width:110px;font-size:56px">01</p><p class="t" style="width:620px">1 Month Ad Management</p><p class="s">Setup, launch aur optimisation, sab hum karte hain</p></div>
+<div class="card rise" style="--i:3;flex-direction:row;align-items:center;gap:36px;padding:24px 40px"><p class="n2" style="width:110px;font-size:56px">02</p><p class="t" style="width:620px">2 Ad Copies</p><p class="s">Scripting included, aapke offer ke hisaab se likhi hui</p></div>
+<div class="card rise" style="--i:4;flex-direction:row;align-items:center;gap:36px;padding:24px 40px"><p class="n2" style="width:110px;font-size:56px">03</p><p class="t" style="width:620px">Custom-Coded Landing Page</p><p class="s">CRM aur Google Sheet integration ke saath</p></div>
+<div class="card rise" style="--i:5;flex-direction:row;align-items:center;gap:36px;padding:24px 40px"><p class="n2" style="width:110px;font-size:56px">04</p><p class="t" style="width:620px">WhatsApp Handling Guide</p><p class="s">Lead aane par kya bolna hai, step by step</p></div>
+<div class="card on rise" style="--i:6;flex-direction:row;align-items:center;gap:36px;padding:24px 40px"><p class="n2" style="width:110px;font-size:56px">05</p><p class="t" style="width:620px">1 Month Mentorship</p><p class="s">Top affiliates se personal guidance</p></div>
+</div>
+<div class="ft"><p>Ad<i>Habits</i></p><p class="pg"></p></div>
+<aside>[36:00 · 2 min] Done-for-you package mein 5 cheezein. Ek: 1 mahine ka ad management: setup, launch, optimisation. Do: 2 ad copies, scripting ke saath. Teen: custom-coded landing page, CRM aur Google Sheet integration ke saath. Chaar: WhatsApp handling guide, lead aane par kya bolna hai. Paanch: 1 mahine ki mentorship top affiliates se. Ye sab ek package mein, aapko alag alag jagah se nahi jodna.</aside>
+</section>
+
+<section id="mentor" class="bg2" data-transition="push">
+<p class="eb rise" style="--i:0">Aur aap akele nahi ho</p>
+<h2 class="rise" style="--i:1">Plus: <i>Top affiliates</i> se mentorship.</h2>
+<p class="lead rise" style="--i:2;margin-top:18px;font-size:32px">1 Month Mentorship. Personal guidance, sirf ads ke baad nahi, poore process me.</p>
+<div class="row" style="margin-top:48px;gap:28px">
+<div class="card rise" style="--i:3;flex:1;padding:40px 36px;gap:14px"><p class="huge" style="font-size:64px;color:#cdf45a">01</p><p class="t" style="font-size:38px">Ads samajhna</p><p class="s" style="font-size:27px">Kaunsa creative chala, kya badalna hai, aage kya karna hai.</p></div>
+<div class="card rise" style="--i:4;flex:1;padding:40px 36px;gap:14px"><p class="huge" style="font-size:64px;color:#cdf45a">02</p><p class="t" style="font-size:38px">Leads handle karna</p><p class="s" style="font-size:27px">Lead aaye to pehla message, follow-up aur calling kaise karein.</p></div>
+<div class="card on rise" style="--i:5;flex:1;padding:40px 36px;gap:14px"><p class="huge" style="font-size:64px;color:#cdf45a">03</p><p class="t" style="font-size:38px">Closing ke doubts</p><p class="s" style="font-size:27px">Objection aaye to kya bolna hai, un affiliates se seekho jo ye roz karte hain.</p></div>
+</div>
+<div class="ft"><p>Ad<i>Habits</i></p><p class="pg"></p></div>
+<aside>[36:00 · 2 min] Ye package ka paanchwa hissa hai aur isse log aksar skip kar dete hain. Sirf service nahi, 1 month ka mentorship bhi hai, top affiliates se personal guidance. Yahan apne mentors ke naam aur format (call ya group, kitni baar) KHUD batao jo sach me tay hai, main yahan koi detail nahi likh raha. Koi result ya kamai ka number mat bolna. Bas ye: aap ads chalate waqt akele nahi hoge.</aside>
+</section>
+
+<section id="stack" class="bg2" data-transition="push">
+<p class="eb rise" style="--i:0">Value samjho</p>
+<h2 class="rise" style="--i:1">Alag alag banwaoge to <i>4 log</i> chahiye.</h2>
+<div class="row" style="margin-top:56px;gap:40px;align-items:center">
+<div class="col" style="flex:1;gap:18px">
+<div class="card rise" style="--i:2;flex-direction:row;align-items:center;gap:26px;padding:26px 36px"><x-icon name="Chart" style="color:#cdf45a;width:48px;height:48px"></x-icon><div class="col" style="gap:2px"><p class="t">Ad manager</p><p class="s" style="font-size:26px">Setup, launch, optimisation</p></div></div>
+<div class="card rise" style="--i:3;flex-direction:row;align-items:center;gap:26px;padding:26px 36px"><x-icon name="Code" style="color:#cdf45a;width:48px;height:48px"></x-icon><div class="col" style="gap:2px"><p class="t">Landing page developer</p><p class="s" style="font-size:26px">Coded page, Sheet, CRM</p></div></div>
+<div class="card rise" style="--i:4;flex-direction:row;align-items:center;gap:26px;padding:26px 36px"><x-icon name="Book" style="color:#cdf45a;width:48px;height:48px"></x-icon><div class="col" style="gap:2px"><p class="t">Copywriter aur scriptwriter</p><p class="s" style="font-size:26px">Ad copies, hooks, scripts</p></div></div>
+<div class="card rise" style="--i:5;flex-direction:row;align-items:center;gap:26px;padding:26px 36px"><x-icon name="GraduationCap" style="color:#cdf45a;width:48px;height:48px"></x-icon><div class="col" style="gap:2px"><p class="t">Sales mentor</p><p class="s" style="font-size:26px">Follow-up aur closing guidance</p></div></div>
+</div>
+<x-shape class="fd" style="--i:6;width:72px;height:44px" kind="arrow-right"></x-shape>
+<div class="card on pop" style="--i:7;width:560px;padding:56px 48px;gap:20px;align-self:stretch;justify-content:center"><p class="eb" style="margin-bottom:0">Ek package</p><p class="huge" style="font-size:72px">Ek team.<br><i>Ek jagah.</i></p><p class="lead" style="font-size:30px">Sab kuch ek hi payment me, ek hi team ke saath.</p></div>
+</div>
+<div class="ft"><p>Ad<i>Habits</i></p><p class="pg"></p></div>
+<aside>[37:30 · 1 min] Ek sawal: agar ye sab alag alag banwana ho to kya karna padega? Ad manager chahiye, landing page developer, copywriter aur scriptwriter, aur koi sales mentor. Chaar log, chaar jagah, chaar baar coordination. Yahan ek team aur ek package hai. Yaad rakho: yahan koi price comparison number nahi bol rahe, sirf ye dikha rahe hain ki kya kya shamil hai.</aside>
+</section>
+
+<section id="bonus" data-transition="fade">
+<div class="row" style="align-items:flex-end;justify-content:space-between">
+<div class="col" style="gap:0"><p class="eb rise" style="--i:0">Exclusive for today</p><h2 class="rise" style="--i:1">4 free <i>bonuses.</i></h2></div>
+<p class="pill rise" style="--i:2;margin-bottom:8px">Sirf aaj ke liye</p>
+</div>
+<div class="g2" style="margin-top:48px;gap:28px">
+<div class="card rise" style="--i:3;flex-direction:row;gap:30px;align-items:center;padding:58px 44px"><p class="n2" style="font-size:72px;width:110px">B1</p><div class="col" style="gap:6px"><p class="t" style="font-size:42px">Follow-Up Scripts</p><p class="s" style="font-size:28px">Ready messages, Day 1 se Day 7 tak</p></div></div>
+<div class="card rise" style="--i:4;flex-direction:row;gap:30px;align-items:center;padding:58px 44px"><p class="n2" style="font-size:72px;width:110px">B2</p><div class="col" style="gap:6px"><p class="t" style="font-size:42px">Closing Call Script</p><p class="s" style="font-size:28px">Sales call ka ek saaf structure</p></div></div>
+<div class="card rise" style="--i:5;flex-direction:row;gap:30px;align-items:center;padding:58px 44px"><p class="n2" style="font-size:72px;width:110px">B3</p><div class="col" style="gap:6px"><p class="t" style="font-size:42px">Objection Handling Sheet</p><p class="s" style="font-size:28px">Aam doubts ke jawab, ek jagah</p></div></div>
+<div class="card rise" style="--i:6;flex-direction:row;gap:30px;align-items:center;padding:58px 44px"><p class="n2" style="font-size:72px;width:110px">B4</p><div class="col" style="gap:6px"><p class="t" style="font-size:42px">Lead Tracker</p><p class="s" style="font-size:28px">Hot, warm aur cold leads ka hisaab</p></div></div>
+</div>
+<p class="lead rise" style="--i:8;margin-top:44px">Ye sab aapke <i>closing</i> ke liye hain, kyunki ads ke baad kaam wahi hai.</p>
+<div class="ft"><p>Ad<i>Habits</i></p><p class="pg"></p></div>
+<aside>[38:00 · 2 min] Package ke saath 4 bonus bhi hain, sirf aaj ke liye. Follow-up scripts: Day 1 se Day 7 tak ready messages. Closing call script: sales call ka structure. Objection handling sheet: aam doubts ke jawab. Lead tracker: hot, warm, cold leads ka hisaab. Ye chaaron cheezein ads ke baad ke kaam ke liye hain, yaani closing ke liye.</aside>
+</section>
+
+<section id="price" class="lm" data-transition="fade">
+<div class="glow" style="left:1000px;top:-300px;width:1100px;height:1100px;background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,0) 62%)"></div>
+<p class="eb rise" style="--i:0">Complete package · Webinar price</p>
+<h2 class="rise" style="--i:1;font-size:88px">Services + Mentorship + <i>4 Bonuses</i></h2>
+<p class="lead rise" style="--i:2;margin-top:18px;font-size:32px">Ad management, 2 ad copies, coded landing page, WhatsApp guide, 1 month mentorship, 4 bonuses.</p>
+<div class="pop" style="--i:4;margin-top:80px;background:#0b1200;border-radius:32px;padding:70px 80px;display:flex;align-items:center;justify-content:space-between;gap:40px">
+<div><p class="eb" style="margin-bottom:0;color:#cdf45a">Webinar price</p><p class="s" style="font-size:30px;color:#e6f7b5;margin-top:12px;max-width:760px">Sirf is master class ke participants ke liye.</p></div>
+<p class="huge" style="font-size:230px;color:#cdf45a;line-height:1">₹9,999</p></div>
+<p class="s rise" style="--i:6;margin-top:30px;font-size:26px">Meta ad budget alag se aur aapka apna hota hai.</p>
+<div class="ft"><p>Ad<i>Habits</i></p><p class="pg"></p></div>
+<aside>[40:00 · 1 min] Ab price. Pehle puri value ek baar phir: services, mentorship aur chaaron bonus. Is complete package ka webinar price ₹9,999 hai, sirf is master class ke participants ke liye. Yahan ruko, 3 second chup raho. Phir agli slide. Meta ka ad budget alag hai aur aapka apna hota hai.</aside>
+</section>
+
+<section id="price2" class="bg2" data-transition="fade">
+<p class="eb rise" style="--i:0">Chalo, aapke liye</p>
+<h2 class="rise" style="--i:1;font-size:96px">Is master class me hain, <i>to ye lo.</i></h2>
+<div class="row" style="margin-top:70px;gap:48px;align-items:stretch">
+<div class="card rise" style="--i:3;flex:1;padding:60px 52px;justify-content:center;gap:10px"><p class="eb" style="margin-bottom:0">Webinar price</p><p class="huge" style="font-size:150px;opacity:.55;text-decoration:line-through;text-decoration-thickness:10px;text-decoration-color:#cdf45a">₹9,999</p></div>
+<x-shape class="fd" style="--i:4;width:72px;height:44px;align-self:center" kind="arrow-right"></x-shape>
+<div class="card on pop" style="--i:5;flex:1.2;padding:60px 52px;justify-content:center;gap:12px"><p class="eb" style="margin-bottom:0">Aapke liye</p><p class="huge" style="font-size:210px;color:#cdf45a;line-height:1">₹5,999</p><p class="s" style="font-size:28px">Wahi package, wahi 4 bonuses.</p></div>
+</div>
+<div class="ft"><p>Ad<i>Habits</i></p><p class="pg"></p></div>
+<aside>[41:00 · 1 min] "Chalo, aap sab is master class me ho, to ₹9,999 nahi. Aapke liye ₹5,999." Wahi package, wahi mentorship, wahi 4 bonus. Phir 3 second ruko aur agli slide par jao.</aside>
+</section>
+
+<section id="price3" class="lm" data-transition="fade">
+<div class="glow" style="left:900px;top:-300px;width:1200px;height:1200px;background:radial-gradient(circle,rgba(255,255,255,.6),rgba(255,255,255,0) 62%)"></div>
+<p class="eb rise" style="--i:0">All in all · Sirf aaj start karne walon ke liye</p>
+<h2 class="rise" style="--i:1;font-size:92px">Aur agar aaj <i>start karte ho</i>…</h2>
+<div class="row" style="margin-top:50px;gap:44px;align-items:center">
+<div class="pop" style="--i:3;flex:1.3;background:#0b1200;border-radius:32px;padding:56px 60px;display:flex;flex-direction:column;gap:6px"><p class="eb" style="margin-bottom:0;color:#cdf45a">Final price · Limited time</p><p class="huge" style="font-size:250px;color:#cdf45a;line-height:1">₹3,999</p><p style="font-size:28px;color:#e6f7b5;line-height:1.4"><s style="opacity:.6">₹9,999</s> &nbsp; <s style="opacity:.6">₹5,999</s> &nbsp; Sab kuch included.</p></div>
+<div class="col" style="flex:1;gap:20px">
+<p class="eb rise" style="--i:4;margin-bottom:0">Sirf pehle 5 slots</p>
+<div class="row" style="gap:16px"><div class="pop" style="--i:5;width:92px;height:92px;border-radius:50%;background:#0b1200;color:#cdf45a;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:800">1</div><div class="pop" style="--i:6;width:92px;height:92px;border-radius:50%;background:#0b1200;color:#cdf45a;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:800">2</div><div class="pop" style="--i:7;width:92px;height:92px;border-radius:50%;background:#0b1200;color:#cdf45a;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:800">3</div><div class="pop" style="--i:8;width:92px;height:92px;border-radius:50%;background:#0b1200;color:#cdf45a;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:800">4</div><div class="pop" style="--i:9;width:92px;height:92px;border-radius:50%;background:#0b1200;color:#cdf45a;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:800">5</div></div>
+<p class="s rise" style="--i:10;font-size:30px;color:#0b1200;line-height:1.4">Aaj payment karo, aaj onboarding shuru. Paanchve slot ke baad ye price band.</p>
+<p class="s rise" style="--i:11;font-size:24px">Meta ad budget alag se aur aapka apna.</p>
+</div></div>
+<div class="ft"><p>Ad<i>Habits</i></p><p class="pg"></p></div>
+<aside>[41:30 · 3 min] Reveal: "Aur dost, mujhe lag raha hai ye bhi thoda zyada lag raha hai. To ye lo, all in all, sirf aaj start karne walon ke liye: ₹3,999. Limited time, aur sirf pehle 5 slots ke liye." Phir chup. Payment slide par jao. [Rahman note: ye urgency tabhi kaam karegi jab sach ho. Sach me sirf 5 slots do, 5 ke baad ₹3,999 band karo, aur aaj ke baad ye price mat do. Agar baad me wahi price de diya to agli baar koi tumhari deadline nahi maanega. Sath hi, har slot par "ek jagah bachi hai" tabhi bolo jab sach me bachi ho.]</aside>
+</section>
+
+<section id="fit" class="bg2" data-transition="push">
+<p class="eb rise" style="--i:0">Seedhi baat</p>
+<h2 class="rise" style="--i:1">Ye <i>kinke liye</i> hai, aur kinke liye nahi.</h2>
+<div class="g2" style="margin-top:56px;gap:36px">
+<div class="card on rise" style="--i:2;gap:34px;padding:56px 52px"><p class="t" style="font-size:46px;color:#cdf45a">Ye aapke liye hai agar</p>
+<div class="row" style="gap:16px;align-items:flex-start"><x-icon name="Check" style="color:#cdf45a;width:40px;height:40px"></x-icon><p class="lead" style="font-size:34px">Aap affiliate hain aur apne leads chahte hain</p></div>
+<div class="row" style="gap:16px;align-items:flex-start"><x-icon name="Check" style="color:#cdf45a;width:40px;height:40px"></x-icon><p class="lead" style="font-size:34px">Aap calling aur closing ko time dene ko taiyaar hain</p></div>
+<div class="row" style="gap:16px;align-items:flex-start"><x-icon name="Check" style="color:#cdf45a;width:40px;height:40px"></x-icon><p class="lead" style="font-size:34px">Aap apne ad budget se shuru kar sakte hain</p></div>
+</div>
+<div class="card rise" style="--i:3;gap:34px;padding:56px 52px"><p class="t" style="font-size:46px">Ye aapke liye nahi agar</p>
+<div class="row" style="gap:16px;align-items:flex-start"><p class="t" style="width:40px;color:#7a7a78">−</p><p class="lead" style="font-size:34px">Aap guarantee ya shortcut dhundh rahe hain</p></div>
+<div class="row" style="gap:16px;align-items:flex-start"><p class="t" style="width:40px;color:#7a7a78">−</p><p class="lead" style="font-size:34px">Aap leads ko follow-up nahi karenge</p></div>
+<div class="row" style="gap:16px;align-items:flex-start"><p class="t" style="width:40px;color:#7a7a78">−</p><p class="lead" style="font-size:34px">Aapke paas ad budget hi nahi hai</p></div>
+</div>
+</div>
+<div class="ft"><p>Ad<i>Habits</i></p><p class="pg"></p></div>
+<aside>[42:00 · 1 min] Seedhi baat: ye sabke liye nahi hai. Agar aap affiliate ho, leads chahte ho, calling aur closing ko time doge, aur apne budget se ads chalane ko taiyaar ho, to ye aapke liye hai. Agar aap guarantee ya shortcut dhundh rahe ho, ya leads ko follow-up nahi karoge, to mat lo. Ye honesty aapka trust badhati hai.</aside>
+</section>
+
+<section id="faq" data-transition="fade">
+<p class="eb rise" style="--i:0">Aapke sawal</p>
+<h2 class="rise" style="--i:1">Jo sawal <i>dimaag me hain.</i></h2>
+<div class="g2" style="margin-top:48px;gap:28px">
+<div class="card rise" style="--i:2;gap:12px;padding:44px 44px"><p class="t" style="font-size:36px">Kya results ki guarantee milegi?</p><p class="s" style="font-size:30px">Nahi. Koi bhi honest agency guarantee nahi de sakti. Hum system, ads aur tracking sahi set karte hain. Leads ki quality offer, budget aur aapki calling par bhi depend karti hai.</p></div>
+<div class="card rise" style="--i:3;gap:12px;padding:44px 44px"><p class="t" style="font-size:36px">Ad budget kitna lagega?</p><p class="s" style="font-size:30px">Budget aapka apna hota hai aur aap decide karte ho. Hum aapke offer ke hisaab se suggest karte hain. Ye package me included nahi hai.</p></div>
+<div class="card rise" style="--i:4;gap:12px;padding:44px 44px"><p class="t" style="font-size:36px">Mujhe tech nahi aati.</p><p class="s" style="font-size:30px">Landing page, Pixel, Sheet aur WhatsApp flow hum set karte hain. Aapko sirf leads ko call karna hai.</p></div>
+<div class="card rise" style="--i:5;gap:12px;padding:44px 44px"><p class="t" style="font-size:36px">Payment ke baad kya hota hai?</p><p class="s" style="font-size:30px">Aapko onboarding form milta hai, phir Salma aur team setup shuru karti hai. Kaam ka scope package me likha hua hai.</p></div>
+</div>
+<div class="ft"><p>Ad<i>Habits</i></p><p class="pg"></p></div>
+<aside>[43:00 · 2 min] Char sawal jo har koi poochta hai. Guarantee? Nahi, aur ye hum seedha bolte hain. Budget? Aapka apna. Tech? Hum karte hain. Payment ke baad? Onboarding form, phir setup. Agar koi aur sawal ho to chat mein likho, Adil bhai closing calls mein sab clear karenge.</aside>
+</section>
+
+<section id="faq2" class="bg2" data-transition="fade">
+<p class="eb rise" style="--i:0">Aur sawal</p>
+<h2 class="rise" style="--i:1">Jab mann me <i>doubt</i> ho.</h2>
+<div class="g2" style="margin-top:48px;gap:28px">
+<div class="card rise" style="--i:2;gap:14px;padding:40px 44px"><p class="t" style="font-size:36px">“Soch ke bataunga.”</p><p class="s" style="font-size:30px">Bilkul. Bas ye bata do: kis cheez par sochna hai, price, trust ya timing? Wahi abhi clear kar dete hain.</p></div>
+<div class="card rise" style="--i:3;gap:14px;padding:40px 44px"><p class="t" style="font-size:36px">“Abhi paisa nahi hai.”</p><p class="s" style="font-size:30px">Samajh sakte hain. Ad budget alag lagta hai, isliye tabhi start karo jab budget aur calling dono ke liye ready ho.</p></div>
+<div class="card rise" style="--i:4;gap:14px;padding:40px 44px"><p class="t" style="font-size:36px">“Pehle result dikhao.”</p><p class="s" style="font-size:30px">Humne kaam dikhaya: reels aur pages. Results offer, budget aur calling par bhi depend karte hain, isliye guarantee nahi. Process aur tracking dikhate hain.</p></div>
+<div class="card rise" style="--i:5;gap:14px;padding:40px 44px"><p class="t" style="font-size:36px">“Kisi aur se bhi baat karni hai.”</p><p class="s" style="font-size:30px">Zaroor karo. Bas ye compare karna: kya included hai, data kiska hai, aur mentorship milti hai ya nahi.</p></div>
+</div>
+<div class="ft"><p>Ad<i>Habits</i></p><p class="pg"></p></div>
+<aside>[44:00 · 2 min] Ye char doubts closing mein sabse zyada aate hain. "Soch ke bataunga": poochho kis cheez par: price, trust ya timing. "Paisa nahi": ready tabhi start karo. "Result dikhao": kaam aur process dikhao, guarantee mat do. "Kisi aur se baat": compare karne do, bas sahi cheezein compare karwao. Har jawab ke baad ek sawal poochho: "Ab kaisa lag raha hai?"</aside>
+</section>
+
+<section id="decide" data-transition="fade">
+<p class="eb rise" style="--i:0">Decision time</p>
+<h2 class="rise" style="--i:1;font-size:104px">Ab aapka <i>decision.</i></h2>
+<div class="g2" style="margin-top:64px;gap:36px">
+<div class="card on rise" style="--i:2;gap:24px;padding:56px 56px"><p class="t" style="font-size:46px;color:#cdf45a">Aaj join karo</p><p class="lead" style="font-size:34px">Offer aaj ke liye hai. Onboarding aaj shuru, aur 4 bonuses saath.</p><span class="chip" style="align-self:flex-start">₹3,999 · first 5 slots</span></div>
+<div class="card rise" style="--i:3;gap:24px;padding:56px 56px"><p class="t" style="font-size:46px">Pehle sawal poochho</p><p class="lead" style="font-size:34px">Kuch bhi samajh na aaye to abhi chat me ya call par poochho. Pura clear ho tabhi join karo.</p><span class="chip" style="align-self:flex-start">Koi pressure nahi</span></div>
+</div>
+<p class="lead rise" style="--i:5;margin-top:56px;font-size:36px">Jo bhi decide karo, <i>seedha bata do.</i></p>
+<div class="ft"><p>Ad<i>Habits</i></p><p class="pg"></p></div>
+<aside>[46:00 · 1 min] Ab decision ka time. Do raaste: aaj join karo, offer aaj ke liye hai, onboarding aaj shuru aur bonuses saath. Ya pehle sawal poochho, jo bhi samajh na aaye. Koi pressure nahi, par seedha bata do. Chat mein "haan" likho agar join karna hai, ya sawal likho. Phir Adil bhai aur main call par aate hain.</aside>
+</section>
+
+<section id="join" class="bg2" data-transition="push">
+<p class="eb rise" style="--i:0">Part 4 · Join karo</p>
+<h2 class="rise" style="--i:1">Aaj join karna hai? <i>3 simple step.</i></h2>
+<div class="g3" style="margin-top:96px">
+<div class="step rise" style="--i:2"><p class="st">STEP 01</p><p class="t" style="font-size:48px">Package chuno</p><p class="s" style="font-size:30px">Done-For-You Package, 4 bonuses ke saath. Koi sawal ho to Adil se baat karo.</p></div>
+<div class="step rise" style="--i:3"><p class="st">STEP 02</p><p class="t" style="font-size:48px">Payment karo</p><p class="s" style="font-size:30px">Next slide ka QR scan karo. Amount package ke hisaab se.</p></div>
+<div class="step rise" style="--i:4"><p class="st">STEP 03</p><p class="t" style="font-size:48px">Screenshot bhejo</p><p class="s" style="font-size:30px">Payment ka screenshot WhatsApp par bhejo. Hum onboarding form bhejte hain.</p></div>
+</div>
+<div class="card on rise" style="--i:6;margin-top:88px;flex-direction:row;align-items:center;gap:28px;padding:30px 40px"><x-icon name="Users" style="color:#cdf45a;width:56px;height:56px"></x-icon><p class="t">Adil Khan aur team abhi <i>closing calls</i> ke liye taiyaar hain.</p></div>
+<div class="ft"><p>Ad<i>Habits</i></p><p class="pg"></p></div>
+<aside>[44:00 · 1 min] Join karna bahut simple hai. Ek: package chuno. Do: payment karo, next slide par QR hai. Teen: payment ka screenshot WhatsApp par bhejo, hum onboarding form bhejte hain. Adil bhai aur team closing calls ke liye taiyaar hain. [Rahman: yahan se closing ka kaam tum aur Adil karoge. Koi bhi bonus ya deadline sirf wahi bolo jo sach hai.]</aside>
+</section>
+
+<section id="pay" class="lm" data-transition="fade">
+<div class="glow" style="left:-200px;top:-300px;width:1100px;height:1100px;background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,0) 62%)"></div>
+<div class="row" style="gap:72px;flex:1;align-items:center">
+<div class="col" style="flex:1;gap:26px">
+<p class="eb rise" style="--i:0;margin-bottom:0">Payment</p>
+<h2 class="rise" style="--i:1;font-size:100px">QR scan karo.<br><i>Screenshot bhejo.</i></h2>
+<p class="lead rise" style="--i:2;font-size:32px">Kisi bhi UPI app se payment karo: PhonePe, Google Pay, Paytm ya BHIM.</p>
+<div class="card rise" style="--i:3;padding:28px 36px;gap:4px"><p class="s">UPI ID</p><p class="huge" style="font-size:64px;letter-spacing:-.03em">7258055245@ybl</p></div>
+<div class="card rise" style="--i:4;padding:28px 36px;gap:4px"><p class="s">Phone number</p><p class="huge" style="font-size:64px">7258055245</p></div>
+<p class="s rise" style="--i:5;font-size:28px">Payment ke baad screenshot isi number par WhatsApp karo. Phir onboarding form aata hai.</p>
+</div>
+<div class="col pop" style="--i:3;align-items:center;gap:18px">
+<img src="assets/payment_qr.png" alt="UPI payment QR code for 7258055245@ybl" style="width:560px;height:560px;border:10px solid #0b1200;border-radius:32px;background:#fff">
+<p class="t" style="font-size:36px">Scan karke pay karo</p>
+</div>
+</div>
+<div class="ft"><p>Ad<i>Habits</i></p><p class="pg"></p></div>
+<aside>[44:30 · 1 min] Ye payment slide hai. QR scan karo ya UPI ID 7258055245@ybl par pay karo. Kisi bhi UPI app se chalega. Payment ke baad screenshot isi number par WhatsApp karo, phir onboarding form bheja jayega. Amount: jo package aur price aapne choose kiya. Payment hote hi Salma aur team setup shuru karti hai. [Rahman: screenshot jis WhatsApp number par maangna hai, wo confirm kar lena.]</aside>
+</section>
+
+<section id="recap" data-transition="fade">
+<p class="eb rise" style="--i:0">Recap</p>
+<h2 class="rise" style="--i:1">Aaj <i>yaad rakhne wali</i> 4 baatein.</h2>
+<div class="g2" style="margin-top:56px;gap:28px">
+<div class="card rise" style="--i:2;flex-direction:row;align-items:center;gap:28px;padding:50px 44px"><p class="n2" style="font-size:72px">1</p><p class="t" style="font-size:38px">Ads aur closing alag kaam hain</p></div>
+<div class="card rise" style="--i:3;flex-direction:row;align-items:center;gap:28px;padding:50px 44px"><p class="n2" style="font-size:72px">2</p><p class="t" style="font-size:38px">Ek seedhi line: ad se call tak</p></div>
+<div class="card rise" style="--i:4;flex-direction:row;align-items:center;gap:28px;padding:50px 44px"><p class="n2" style="font-size:72px">3</p><p class="t" style="font-size:38px">Scripting, editing, page: sab ek team</p></div>
+<div class="card on rise" style="--i:5;flex-direction:row;align-items:center;gap:28px;padding:50px 44px"><p class="n2" style="font-size:72px">4</p><p class="t" style="font-size:38px">Aaj join karne walon ke liye offer</p></div>
+</div>
+<p class="lead rise" style="--i:7;margin-top:64px;font-size:38px">Ab aapke sawal. Chat me likho, ya <i>haan</i> likho agar join karna hai.</p>
+<div class="ft"><p>Ad<i>Habits</i></p><p class="pg"></p></div>
+<aside>[45:00 · Q&amp;A] Recap: ek, ads aur closing alag kaam hain. Do, humara system ek seedhi line hai ad se call tak. Teen, scripting, editing aur landing page ek hi team karti hai. Chaar, aaj join karne walon ke liye offer. Ab Q&amp;A: sawal chat mein likho. Jo join karna chahte hain wo "haan" likho, Adil bhai aapko call karenge.</aside>
+</section>
+
+<section id="thanks" class="lm" data-transition="fade">
+<div class="glow" style="left:900px;top:-300px;width:1200px;height:1200px;background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,0) 62%)"></div>
+<img class="fd" src="assets/img_69d440b2.jpg" alt="Rahman in a black blazer" style="position:absolute;left:1260px;top:0;width:660px;height:1080px;object-fit:cover">
+<div class="logo rise" style="--i:0"><svg width="64" height="64" viewBox="0 0 64 64" aria-label="AdHabits logo"><defs><linearGradient id="a2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7f76a"/><stop offset="1" stop-color="#c3ee3f"/></linearGradient><linearGradient id="t2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a2a"/><stop offset="1" stop-color="#050505"/></linearGradient></defs><rect width="64" height="64" rx="14.4" fill="url(#t2)"/><path d="M14.7,48 L32,16 L49.3,48" fill="none" stroke="url(#a2)" stroke-width="6.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="39.4" r="6" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.1"/><circle cx="32" cy="39.4" r="2.7" fill="#fff"/></svg><p class="lg" style="color:#0b1200">Ad<i>Habits</i></p></div>
+<div class="sp"></div>
+<h1 class="huge rise" style="--i:1;font-size:150px;width:1570px;translate:-97px -41px;box-sizing:border-box">Shukriya.<br><i>Ab kaam shuru karein?</i></h1>
+<p class="lead rise" style="--i:3;margin-top:36px;width:1050px;font-size:34px">Join karna hai ya sawal hai, WhatsApp par seedha baat karo.</p>
+<p class="huge rise" style="--i:4;margin-top:24px;font-size:76px">+91 97431 40915</p>
+<div class="sp"></div>
+<div class="ft"><p>Ad<i>Habits</i> · Jaipur, India</p><p class="pg"></p></div>
+<aside>Shukriya sabka. Jinhone join karna hai, wo abhi payment kar do aur screenshot bhejo. Jinhe sawal hain, WhatsApp par seedha baat karo. Aaj aane ke liye shukriya.</aside>
+</section>
+
+<section id="playbook" class="bg2" data-transition="fade">
+<div class="row" style="align-items:center;justify-content:space-between"><div class="col" style="gap:0"><p class="eb" style="--i:0">Team only · Hidden slide</p><h2>Closing playbook <i>(Adil + Rahman)</i></h2></div><p class="pill">Present me nahi dikhegi</p></div>
+<div class="g2" style="margin-top:28px;gap:24px">
+<div class="card" style="gap:14px;padding:28px 36px"><p class="t" style="color:#cdf45a">Call ka flow</p>
+<p class="s" style="font-size:26px">1. Pehle suno: “Abhi leads kahan se laate ho?”</p>
+<p class="s" style="font-size:26px">2. Fit check: budget aur calling ka time hai?</p>
+<p class="s" style="font-size:26px">3. Offer ek line me: kya milega, price kya hai</p>
+<p class="s" style="font-size:26px">4. Seedha poochho: “Aaj start karein?”, phir chup raho</p>
+<p class="s" style="font-size:26px">5. Haan: payment, screenshot, onboarding form</p></div>
+<div class="card" style="gap:14px;padding:28px 36px"><p class="t" style="color:#cdf45a">Objection aaye to</p>
+<p class="s" style="font-size:26px">Suno → maan lo → clear karo → jawab do → dobara poochho</p>
+<p class="s" style="font-size:26px">“Soch ke” ka matlab: price, trust ya timing? Wahi poochho</p>
+<p class="s" style="font-size:26px">Result par: kaam aur process dikhao, guarantee nahi</p>
+<p class="s" style="font-size:26px">Jo bol do wahi nibhao: deadline sach me aaj ki ho</p></div>
+<div class="card" style="gap:14px;padding:28px 36px"><p class="t" style="color:#cdf45a">Follow-up (jo “soch ke” bole)</p>
+<p class="s" style="font-size:26px">Same din shaam: ek chhota message, sirf sawal poochho</p>
+<p class="s" style="font-size:26px">Din 2: unka doubt wapas likho aur ek jawab bhejo</p>
+<p class="s" style="font-size:26px">Din 3: ek final call, haan ya na, seedha</p></div>
+<div class="card on" style="gap:14px;padding:28px 36px"><p class="t" style="color:#cdf45a">Kabhi nahi bolna</p>
+<p class="s" style="font-size:26px">Income ya results ki guarantee</p>
+<p class="s" style="font-size:26px">Jhoothi deadline ya jhoote “seats left”</p>
+<p class="s" style="font-size:26px">Reels ke numbers ko apne client ke results batana</p></div>
+</div>
+<aside>Ye slide sirf team ke liye hai aur present me skip hoti hai (hidden). Call se pehle ek baar padh lo. Closing ka rule: pehle suno, phir offer, phir seedha poochho. Sach bolo, dabav mat banao; ye hi trust banata hai aur trust hi payment karwata hai.</aside>
+</section>
+
+</div></div>
+<div id="hint">← → slides · G grid · N notes · L links · F fullscreen</div>
+<div id="bar">
+<button id="bprev" title="Previous (←)">◀</button><span class="ct" id="ct">1 / 1</span><button id="bnext" title="Next (→)">▶</button>
+<span class="sep"></span><button id="bgrid">Slides</button><button id="blinks">Pages</button><button id="bnotes">Notes</button><button id="bfs">⛶</button>
+</div>
+<div class="panel" id="grid"><div class="gh"><span>Saari slides (click karke jao)</span><button id="gx" style="background:#cdf45a;color:#0b1200;border:0;border-radius:8px;padding:6px 14px;font-weight:700;cursor:pointer">Close</button></div><div class="gs" id="gs"></div></div>
+<div class="panel" id="notes"></div>
+<div class="panel" id="links"><h4>Client landing pages</h4>
+<a href="https://eshita-six.vercel.app/" target="_blank" rel="noopener">Eshita<small>eshita-six.vercel.app</small></a>
+<a href="https://arshiya-khan-by-adhabits.vercel.app/" target="_blank" rel="noopener">Arshiya Khan<small>arshiya-khan-by-adhabits.vercel.app</small></a>
+<a href="https://shahnaj-bano.vercel.app/" target="_blank" rel="noopener">Shahnaj Bano<small>shahnaj-bano.vercel.app</small></a>
+<a href="https://pavan-ajmera.vercel.app/" target="_blank" rel="noopener">Pavan Ajmera<small>pavan-ajmera.vercel.app</small></a>
+<a href="https://mohsina-sultana.vercel.app/" target="_blank" rel="noopener">Mohsina Sultana<small>mohsina-sultana.vercel.app</small></a>
+<a href="https://hifzurrahman.vercel.app/" target="_blank" rel="noopener">Hifzurrahman<small>hifzurrahman.vercel.app</small></a>
+</div>
+<script>
+(function(){
+var ICONS={Activity:'<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>',Book:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',Chart:'<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>',Chat:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/>',Check:'<polyline points="20 6 9 17 4 12"/>',Code:'<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',GraduationCap:'<path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/>',Lightbulb:'<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',Lightning:'<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',Play:'<polygon points="6 3 20 12 6 21 6 3"/>',Users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'};
+function icons(root){
+ root.querySelectorAll('x-icon').forEach(function(e){var n=e.getAttribute('name');e.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(ICONS[n]||'')+'</svg>'});
+ root.querySelectorAll('x-shape').forEach(function(e){e.innerHTML='<svg viewBox="0 0 72 44" preserveAspectRatio="none"><path d="M0 16h44V2l28 20-28 20V28H0z" fill="#f4f4f2"/></svg>'});
+}
+var stage=document.getElementById('stage'),secs=[].slice.call(stage.querySelectorAll(':scope>section'));
+var HIDDEN={playbook:1};
+var vis=secs.filter(function(s){return !HIDDEN[s.id]});
+icons(stage);
+// notes
+var notes=secs.map(function(s){var a=s.querySelector('aside');return a?a.textContent.trim():''});
+// external links
+stage.querySelectorAll('a[href^="http"]').forEach(function(a){a.target='_blank';a.rel='noopener'});
+// videos
+var PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21"/></svg>';
+var PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+var SND='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>';
+var MUT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>';
+stage.querySelectorAll('img[data-video]').forEach(function(img){
+ var v=document.createElement('video');v.src=img.getAttribute('data-video');v.poster=img.getAttribute('src');v.muted=true;v.loop=true;v.playsInline=true;v.preload='metadata';
+ v.setAttribute('style',img.getAttribute('style')||'');
+ var par=img.parentNode;par.classList.add('vwrap');par.replaceChild(v,img);
+ var big=document.createElement('div');big.className='vbig';big.innerHTML=PLAY;par.appendChild(big);
+ var c=document.createElement('div');c.className='vc';var sb=document.createElement('button');sb.innerHTML=MUT;sb.title='Sound';c.appendChild(sb);par.appendChild(c);
+ v.addEventListener('click',function(){if(v.paused){v.play()}else{v.pause()}});
+ v.addEventListener('pause',function(){par.classList.add('paused')});v.addEventListener('play',function(){par.classList.remove('paused')});
+ sb.addEventListener('click',function(e){e.stopPropagation();v.muted=!v.muted;sb.innerHTML=v.muted?MUT:SND});
+});
+function vids(s,play){s.querySelectorAll('video').forEach(function(v){if(play){var p=v.play();if(p&&p.catch)p.catch(function(){})}else{v.pause();v.currentTime=0}})}
+// scale
+function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+k+')'}
+addEventListener('resize',fit);fit();
+var cur=-1;
+function show(i){
+ i=Math.max(0,Math.min(secs.length-1,i));
+ if(cur>=0){secs[cur].classList.remove('on');vids(secs[cur],false)}
+ cur=i;var s=secs[i];s.classList.add('on');
+ var vi=vis.indexOf(s);
+ s.querySelectorAll('.pg').forEach(function(p){p.textContent=vi>=0?(vi+1):''});
+ document.getElementById('ct').textContent=(vi>=0?(vi+1):'Hidden')+' / '+vis.length;
+ document.getElementById('notes').textContent=notes[i]||'(Is slide ke notes nahi hain)';
+ vids(s,true);history.replaceState(null,'','#'+(i+1));
+ [].forEach.call(document.querySelectorAll('.th'),function(t){t.classList.toggle('cur',+t.dataset.i===i)});
+}
+function nav(d){var j=cur;do{j+=d}while(j>=0&&j<secs.length&&HIDDEN[secs[j].id]);if(j<0||j>=secs.length)return;show(j)}
+// panels
+var P={grid:document.getElementById('grid'),notes:document.getElementById('notes'),links:document.getElementById('links')};
+function tog(n,force){Object.keys(P).forEach(function(k){if(k!==n||force===false)P[k].style.display='none'});if(force===false){P[n].style.display='none';return}P[n].style.display=P[n].style.display==='block'?'none':'block';if(n==='grid'&&!P.grid.dataset.b)buildGrid()}
+function buildGrid(){P.grid.dataset.b=1;var gs=document.getElementById('gs');secs.forEach(function(s,i){
+ var t=document.createElement('div');t.className='th'+(HIDDEN[s.id]?' hid':'');t.dataset.i=i;
+ var inner=document.createElement('div');inner.className='in';var c=s.cloneNode(true);c.removeAttribute('id');c.classList.add('on');c.querySelectorAll('[id]').forEach(function(e){e.removeAttribute('id')});c.querySelectorAll('video').forEach(function(v){var im=document.createElement('img');im.src=v.poster;im.setAttribute('style',v.getAttribute('style'));v.parentNode.replaceChild(im,v)});c.querySelectorAll('.vc,.vbig').forEach(function(e){e.remove()});
+ inner.appendChild(c);t.appendChild(inner);var b=document.createElement('b');b.textContent=HIDDEN[s.id]?'Hidden':(vis.indexOf(s)+1);t.appendChild(b);gs.appendChild(t);
+ t.addEventListener('click',function(){show(i);tog('grid',false)});
+ requestAnimationFrame(function(){inner.style.transform='scale('+(t.clientWidth/1920)+')'});
+});
+setTimeout(function(){[].forEach.call(document.querySelectorAll('.th'),function(t){t.querySelector('.in').style.transform='scale('+(t.clientWidth/1920)+')'})},60)}
+document.getElementById('bgrid').onclick=function(){tog('grid')};document.getElementById('gx').onclick=function(){tog('grid',false)};
+document.getElementById('bnotes').onclick=function(){tog('notes')};document.getElementById('blinks').onclick=function(){tog('links')};
+document.getElementById('bprev').onclick=function(){nav(-1)};document.getElementById('bnext').onclick=function(){nav(1)};
+function fs(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+document.getElementById('bfs').onclick=fs;
+addEventListener('keydown',function(e){
+ if(e.metaKey||e.ctrlKey||e.altKey)return;var k=e.key;
+ if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();nav(1)}
+ else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();nav(-1)}
+ else if(k==='Home'){show(0)}else if(k==='End'){show(vis.length-1)}
+ else if(k==='g'||k==='G'){tog('grid')}else if(k==='n'||k==='N'){tog('notes')}else if(k==='l'||k==='L'){tog('links')}else if(k==='f'||k==='F'){fs()}
+ else if(k==='Escape'){Object.keys(P).forEach(function(x){tog(x,false)})}
+});
+var sx=null;addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',function(e){if(sx==null)return;var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>60)nav(d<0?1:-1);sx=null},{passive:true});
+// toolbar autohide
+var bar=document.getElementById('bar'),hint=document.getElementById('hint'),tm;
+function wake(){bar.classList.remove('hide');clearTimeout(tm);tm=setTimeout(function(){bar.classList.add('hide');hint.style.opacity=0},3000)}
+addEventListener('mousemove',wake);addEventListener('touchstart',wake,{passive:true});wake();
+var h=parseInt(location.hash.slice(1),10);show(h>0&&h<=secs.length?h-1:0);
+})();
+</script>
+</body>
+</html>
